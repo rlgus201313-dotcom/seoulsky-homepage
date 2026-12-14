@@ -1,0 +1,12 @@
+# 인터넷에 올리지 않는 작업용 파일
+*.md
+index_네이비버전.html
+미리보기_*.png
+색상비교_*.png
+img/doctor_gown.jpg
+img/doctor_gown_cut.png
+img/doctor_suit.jpg
+img/doctor_suit_upper.jpg
+img/doctor_suit_upper_cut.png
+img/ultrasound.jpg
+__pycache__/
