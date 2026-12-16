@@ -140,6 +140,51 @@ a{color:inherit;text-decoration:none}
 .lect-item .d{font-size:13px;font-weight:700;color:var(--sky-d)}
 .lect-item .t{font-size:16px;font-weight:700;color:var(--navy);margin-top:4px;line-height:1.5}
 .lect-item .s{font-size:14px;color:var(--mute);margin-top:4px}
+.acad-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.acad-sum>div{background:linear-gradient(135deg,var(--navy),#3a3f8f);color:#fff;border-radius:20px;padding:24px 26px;display:flex;align-items:center;gap:18px}
+.acad-sum b{font-size:44px;font-weight:900;line-height:1;color:#7fd3f6}.acad-sum small{font-size:18px;margin-left:2px}
+.acad-sum span{font-size:15px;line-height:1.5;color:#e4e7fb}
+.pubs,.lects{margin-top:26px}
+.pub{display:grid;grid-template-columns:320px 1fr;gap:34px;padding:30px 0;border-bottom:1px solid var(--line)}
+.pub-cover .pg{width:100%;aspect-ratio:4/3.4;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(38,42,102,.16);border:1px solid var(--line)}
+.pub-cover img{width:100%;height:100%;object-fit:contain;object-position:top;background:#fff}
+.pub>*{min-width:0}.pub-tags{display:flex;flex-wrap:wrap;gap:8px}
+.pub-tags em{font-style:normal;font-size:13px;font-weight:700;padding:5px 12px;border-radius:20px;background:var(--sky-l);color:var(--sky-d)}
+.pub-tags em:first-child{background:var(--navy);color:#fff}.pub-tags em.k{background:#fff3e6;color:#c2410c}
+.pub h4{margin:14px 0 8px;font-size:23px;line-height:1.45;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.pub .en{margin:0;font-size:14px;color:var(--mute);font-style:italic;line-height:1.55}
+.pub-pts{margin:16px 0 0;padding:0;list-style:none}
+.pub-pts li{position:relative;padding:6px 0 6px 22px;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.pub-pts li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.pub-pts b{color:var(--navy)}
+.pub-meta{margin-top:12px;font-size:13px;color:var(--mute);line-height:1.6}.pub-meta a{color:var(--sky-d);font-weight:700}
+.pages{display:flex;gap:8px;margin-top:16px;overflow-x:auto;padding-bottom:6px}
+.pg{display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.pages .pg{flex:0 0 64px;height:82px;border-radius:6px;overflow:hidden;border:1px solid var(--line);transition:.2s}
+.pages .pg:hover{transform:translateY(-3px);border-color:var(--sky)}
+.pages img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pub-sub{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.pub-sub figure,.lec-grid figure{margin:0;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#fff}
+.pub-sub .pg{width:100%;height:240px;overflow:hidden;background:#f3f6fa}
+.pub-sub img{width:100%;height:100%;object-fit:contain}
+figcaption{padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+figcaption em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--sky-d)}
+figcaption b{font-size:16px;color:var(--navy);line-height:1.45}
+figcaption span{font-size:13.5px;color:var(--mute)}
+.pub-note{margin:16px 0 0}
+.lec-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:20px;align-items:start}
+.lec-grid .big{grid-row:span 2}
+.lec-grid .pg{width:100%;aspect-ratio:16/10;overflow:hidden}.lec-grid .big .pg{aspect-ratio:16/11}
+.lec-grid img{width:100%;height:100%;object-fit:cover;transition:.4s}.lec-grid figure:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(14,17,45,.88);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lb button{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+@media (max-width:900px){
+  .acad-sum{grid-template-columns:1fr;gap:10px}.acad-sum>div{padding:18px 20px}.acad-sum b{font-size:34px}
+  .pub{grid-template-columns:1fr;gap:18px}.pub-cover .pg{aspect-ratio:16/10}
+  .pub h4{font-size:19px}.pub-sub,.lec-grid{grid-template-columns:1fr}.lec-grid .big{grid-row:auto}
+}
+
 
 /* 공간 */
 .space{background:var(--navy-d);color:#fff}
@@ -395,23 +440,67 @@ a{color:inherit;text-decoration:none}
       <h2 class="h2">진료실 밖에서도<br><span class="hl">연구하고 강의합니다</span></h2>
       <p class="lead">학술 활동으로 쌓은 근거를 진료에 그대로 담습니다.</p>
     </div>
-    <div class="grid">
-      <div class="panel rv" data-k="paper">
-        <h3>논문 <span>SCI(E) 제1저자</span></h3>
-        <div class="paper"><div class="y">2018</div><div><div class="j">The Physician and Sportsmedicine</div><div class="t">회전근개 재생 주사의 효과성 연구</div></div></div>
-        <div class="paper"><div class="y">2017</div><div><div class="j">Journal of PM&amp;R</div><div class="t">어깨 연골 질환 연구</div></div></div>
-        <div class="paper"><div class="y">PI</div><div><div class="j">ClinicalTrials.gov · NCT02492945</div><div class="t">팔꿈치 외상과염(테니스 엘보) 재활 임상연구 책임연구자<br><span style="font-size:14px;color:#626887;font-weight:500">분당서울대학교병원 · IRB B-1411/276-004</span></div></div></div>
-        <div class="paper"><div class="y">—</div><div><div class="j">도수치료센터</div><div class="t">물리치료 학술지 연구 성과 2편<br><span class="todo">※ 논문 제목·학술지 확인 후 입력</span></div></div></div>
-      </div>
-      <div class="panel rv" data-k="lect">
-        <h3>강의 · 학회</h3>
-        <div class="lect-item"><div class="d">2023. 11 · 부산 웨스틴조선호텔</div><div class="t">건강 심포지엄 초청 강사</div><div class="s">"1차 의료기관에서 플라센텍스의 효과적인 적용 사례" · 2021년부터 3회 초청</div></div>
-        <div class="lect-item"><div class="d">2022. 03 · 분당서울대학교병원</div><div class="t">분당서울대학교병원 협진의료기관 지정</div><div class="s">상호 진료의뢰를 통한 진료 협력 체계 운영</div></div>
-        <div class="lect">
-          <div class="ph"><span class="ph-lbl">강의 사진 1</span></div>
-          <div class="ph"><span class="ph-lbl">강의 사진 2</span></div>
+    <div class="acad-sum rv">
+      <div><b>2<small>편</small></b><span>SCI(E) 국제학술지<br>제1저자 논문</span></div>
+      <div><b>1<small>건</small></b><span>美 NIH ClinicalTrials.gov<br>등록 임상연구 책임연구자</span></div>
+      <div><b>3<small>회+</small></b><span>학회·심포지엄<br>초청 강연</span></div>
+    </div>
+
+    <div class="panel pubs rv" data-k="paper">
+      <h3>대표 논문 <span>SCI(E) 제1저자</span></h3>
+
+      <article class="pub">
+        <div class="pub-cover"><button class="pg" data-full="img/acad/p1_1.jpg" aria-label="논문 첫 쪽 크게 보기"><img src="img/acad/cover1.jpg" alt="The Physician and Sportsmedicine 2018 논문 첫 쪽" loading="lazy"></button></div>
+        <div class="pub-body">
+          <div class="pub-tags"><em>2018</em><em>The Physician and Sportsmedicine</em><em class="k">제1저자</em></div>
+          <h4>찢어진 어깨 힘줄(극상근 부분 파열)에<br>초음파로 보며 놓는 <span class="hl">재생 주사(PDRN)</span>의 효과</h4>
+          <p class="en">Polydeoxyribonucleotide injection in the patients with partial-thickness tear of supraspinatus tendon: a prospective and pilot study using ultrasound</p>
+          <ul class="pub-pts">
+            <li>어깨 힘줄이 부분 파열된 환자 17명을 대상으로 한 <b>전향적 임상연구</b></li>
+            <li>12주 뒤 움직일 때의 어깨 통증 <b>5.53 → 3.53</b>으로 감소, 팔 올리기·안쪽 돌리기 범위 개선</li>
+            <li>입원이 필요한 심각한 부작용 없음</li>
+          </ul>
+          <div class="pub-meta">Hyun-Kyung Do, Joong-Hoon Lee, Jae-Young Lim · 분당서울대학교병원 재활의학과 · <a href="https://doi.org/10.1080/00913847.2018.1450059" target="_blank" rel="noopener">DOI 10.1080/00913847.2018.1450059</a></div>
+          <div class="pages" aria-label="논문 페이지"><button class="pg" data-full="img/acad/p1_1.jpg" aria-label="PDRN 논문 1쪽 크게 보기"><img src="img/acad/p1_1.jpg" alt="PDRN 논문 1쪽" loading="lazy"></button><button class="pg" data-full="img/acad/p1_2.jpg" aria-label="PDRN 논문 2쪽 크게 보기"><img src="img/acad/p1_2.jpg" alt="PDRN 논문 2쪽" loading="lazy"></button><button class="pg" data-full="img/acad/p1_3.jpg" aria-label="PDRN 논문 3쪽 크게 보기"><img src="img/acad/p1_3.jpg" alt="PDRN 논문 3쪽" loading="lazy"></button><button class="pg" data-full="img/acad/p1_4.jpg" aria-label="PDRN 논문 4쪽 크게 보기"><img src="img/acad/p1_4.jpg" alt="PDRN 논문 4쪽" loading="lazy"></button><button class="pg" data-full="img/acad/p1_5.jpg" aria-label="PDRN 논문 5쪽 크게 보기"><img src="img/acad/p1_5.jpg" alt="PDRN 논문 5쪽" loading="lazy"></button><button class="pg" data-full="img/acad/p1_6.jpg" aria-label="PDRN 논문 6쪽 크게 보기"><img src="img/acad/p1_6.jpg" alt="PDRN 논문 6쪽" loading="lazy"></button><button class="pg" data-full="img/acad/p1_7.jpg" aria-label="PDRN 논문 7쪽 크게 보기"><img src="img/acad/p1_7.jpg" alt="PDRN 논문 7쪽" loading="lazy"></button><button class="pg" data-full="img/acad/p1_8.jpg" aria-label="PDRN 논문 8쪽 크게 보기"><img src="img/acad/p1_8.jpg" alt="PDRN 논문 8쪽" loading="lazy"></button></div>
         </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-cover"><button class="pg" data-full="img/acad/p2_1.jpg" aria-label="논문 그림 크게 보기"><img src="img/acad/cover2.jpg" alt="PM&amp;R 2017 논문 그림 – 원장님이 직접 그린 어깨 충돌 기전" loading="lazy"></button></div>
+        <div class="pub-body">
+          <div class="pub-tags"><em>2017</em><em>PM&amp;R</em><em class="k">제1저자</em></div>
+          <h4>투구 동작 등에서 생기는 어깨 뒤쪽 통증,<br><span class="hl">초음파로 진단</span>하는 방법</h4>
+          <p class="en">Ultrasonographic Evaluation and Feasibility of Posterosuperior Internal Impingement Syndrome: A Case Series</p>
+          <ul class="pub-pts">
+            <li>어깨 후상방 내부 충돌 증후군 환자의 <b>초음파 평가</b> 사례 연구</li>
+            <li>팔을 벌리고 바깥으로 돌린 자세에서 움직이며 보는 <b>동적 초음파 검사</b>의 유용성을 처음으로 확인</li>
+            <li>논문 속 어깨 기전 그림은 원장님이 직접 그렸습니다</li>
+          </ul>
+          <div class="pub-meta">Hyun-Kyung Do, Jae-Young Lim · 분당서울대학교병원 재활의학과 · <a href="https://doi.org/10.1016/j.pmrj.2016.06.008" target="_blank" rel="noopener">DOI 10.1016/j.pmrj.2016.06.008</a></div>
+          <div class="pages" aria-label="논문 페이지"><button class="pg" data-full="img/acad/p2_1.jpg" aria-label="PM&amp;R 논문 1쪽 크게 보기"><img src="img/acad/p2_1.jpg" alt="PM&amp;R 논문 1쪽" loading="lazy"></button><button class="pg" data-full="img/acad/p2_2.jpg" aria-label="PM&amp;R 논문 2쪽 크게 보기"><img src="img/acad/p2_2.jpg" alt="PM&amp;R 논문 2쪽" loading="lazy"></button><button class="pg" data-full="img/acad/p2_3.jpg" aria-label="PM&amp;R 논문 3쪽 크게 보기"><img src="img/acad/p2_3.jpg" alt="PM&amp;R 논문 3쪽" loading="lazy"></button></div>
+        </div>
+      </article>
+
+      <div class="pub-sub">
+        <figure><button class="pg" data-full="img/acad/nct.jpg" aria-label="ClinicalTrials.gov 등록 정보 크게 보기"><img src="img/acad/nct.jpg" alt="ClinicalTrials.gov NCT02492945 등록 정보" loading="lazy"></button>
+          <figcaption><em>美 NIH ClinicalTrials.gov · NCT02492945</em><b>팔꿈치 외상과염(테니스 엘보) 재활 임상연구 책임연구자</b><span>분당서울대학교병원 · IRB B-1411/276-004</span></figcaption></figure>
+        <figure><button class="pg" data-full="img/acad/orcid_works.jpg" aria-label="ORCID 연구 실적 크게 보기"><img src="img/acad/orcid_works.jpg" alt="ORCID 연구자 등록 논문 목록" loading="lazy"></button>
+          <figcaption><em>ORCID 국제 연구자 등록</em><b>등록 논문 2편 · 0000-0002-0992-6796</b><span>전 세계 연구자 고유번호로 확인할 수 있는 연구 실적</span></figcaption></figure>
       </div>
+      <p class="pub-note"><span class="todo">※ 도수치료센터 물리치료 학술지 연구 성과 2편: 논문 제목·학술지 확인 후 입력</span></p>
+    </div>
+
+    <div class="panel lects rv" data-k="lect">
+      <h3>강의 · 학회</h3>
+      <div class="lec-grid">
+        <figure class="big"><button class="pg" data-full="img/acad/lec_placentex.jpg" aria-label="강연 사진 크게 보기"><img src="img/acad/lec_placentex.jpg" alt="부산 웨스틴조선호텔 심포지엄에서 강연하는 도현경 원장" loading="lazy"></button>
+          <figcaption><em>2023. 11. 16 · 부산 웨스틴조선호텔</em><b>건·인대 &amp; 관절강 심포지엄 초청 강연</b><span>"1차 의료기관에서 플라센텍스(PDRN)의 효과적인 적용 사례"</span></figcaption></figure>
+        <figure><button class="pg" data-full="img/acad/lec_reoriginal.jpg" aria-label="강연 사진 크게 보기"><img src="img/acad/lec_reoriginal.jpg" alt="RE:ORIGINAL 심포지엄 연자 소개 화면" loading="lazy"></button>
+          <figcaption><em>RE:ORIGINAL Symposium</em><b>연자 강연</b></figcaption></figure>
+        <figure><button class="pg" data-full="img/acad/lec_slide.jpg" aria-label="강연 사진 크게 보기"><img src="img/acad/lec_slide.jpg" alt="초음파 유도 주사 강연 화면" loading="lazy"></button>
+          <figcaption><em>강연 중</em><b>초음파 유도 어깨 주사 술기 강의</b></figcaption></figure>
+      </div>
+      <div class="lect-item"><div class="d">2022. 03 · 분당서울대학교병원</div><div class="t">분당서울대학교병원 협진의료기관 지정</div><div class="s">상호 진료의뢰를 통한 진료 협력 체계 운영</div></div>
     </div>
   </div>
 </section>
@@ -451,5 +540,9 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.acad .panel').forEach(p=>p.classList.toggle('hide',f!=='all'&&p.dataset.k!==f));
 });
 </script>
+<div class="lb" id="lb" role="dialog" aria-label="크게 보기"><button aria-label="닫기">×</button><img alt=""></div>
+<script>(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.querySelectorAll('.pg[data-full]').forEach(function(b){b.addEventListener('click',function(){im.src=b.dataset.full;im.alt=(b.querySelector('img')||{}).alt||'';lb.classList.add('on')})});
+lb.addEventListener('click',function(){lb.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});})();</script>
 </body>
 </html>
