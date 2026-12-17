@@ -182,6 +182,13 @@ a{color:inherit;text-decoration:none}
 .ph.has-img::after{display:none}
 .map-sk{min-height:0;align-self:start;overflow:hidden;border:1px solid #dcebf6;background:#f2f6f9}.map-sk img{display:block;width:100%;height:auto}
 .loc-info{display:grid;gap:14px;align-content:start}
+.loc .wrap{display:block}
+.loc-hd{text-align:center;margin-bottom:30px}.loc-hd .lead b{color:var(--navy)}
+.loc .map-sk{margin-bottom:22px;border-radius:24px;box-shadow:0 18px 44px rgba(38,42,102,.12)}
+.loc .loc-info{grid-template-columns:repeat(4,1fr);gap:16px}
+
+@media (max-width:900px){.loc .loc-info{grid-template-columns:1fr}.loc .map-sk img{height:250px;object-fit:cover;object-position:75% 50%}}
+
 .li{background:#fff;border-radius:18px;padding:22px 24px;border:1px solid var(--line)}
 .li .k{font-size:13px;font-weight:800;color:var(--sky);letter-spacing:.1em}
 .li .v{margin-top:8px;font-size:16px;line-height:1.7;color:var(--ink)}
@@ -788,9 +795,9 @@ html.intro-on{overflow:hidden}
 
 <section class="sec loc" id="location">
   <div class="wrap">
+    <div class="loc-hd rv"><div class="eyebrow">LOCATION</div><h2 class="h2">찾아오시는 길</h2><p class="lead">경성대·부경대역 <b>1번 출구</b>로 나와 바로 옆 건물 <b>2층</b>입니다.</p></div>
     <div class="map map-sk rv"><img src="img/map.svg" alt="약도: 경성대·부경대역 1번 출구 바로 옆 대연리마크빌 2층 서울스카이재활의학과의원" loading="lazy"></div>
     <div class="loc-info rv">
-      <div><div class="eyebrow">LOCATION</div><h2 class="h2">찾아오시는 길</h2></div>
       <div class="li"><div class="k">주소</div><div class="v"><b>부산 남구 수영로 324 대연리마크빌 2층</b><br>(대연동 54-5, 교보문고 건물)</div><a class="go" href="https://map.naver.com/p/entry/place/1751564478" target="_blank" rel="noopener">네이버 지도로 길찾기</a></div>
       <div class="li"><div class="k">지하철</div><div class="v">2호선 <b>경성대·부경대역 1번 출구</b> 도보 1분</div></div>
       <div class="li"><div class="k">버스</div><div class="v">경성대·부경대역 하차<br>20, 39, 40, 41, 42, 51, 83-1, 108, 131, 155<br>마을버스 남구 1 · 2 · 10</div></div>
